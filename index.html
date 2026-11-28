@@ -14,10 +14,15 @@
   /* color: ink scale + one accent whose only job is "live / resolved" */
   --ink-900:#0e0f10; --ink-700:#2b2d30; --ink-500:#5f6368; --ink-400:#8a8e93;
   --ink-200:#dcdedf; --ink-100:#eceeee; --ink-50:#f6f6f4; --paper:#fbfbf9; --white:#ffffff;
-  --brand:#00BA82; --brand-bright:#09CE93; --brand-ink:var(--brand-ink); --brand-hover:#08b983; --brand-bright-hover:#2fe0ab; --accent:#00BA82;
+  --brand:#00BA82; --brand-bright:#09CE93; --brand-ink:#067647; --brand-hover:#08b983; --brand-bright-hover:#2fe0ab; --accent:#00BA82;
   /* text roles: strong = headings/labels, body = running content, muted = supporting copy, subtle = meta only */
   --text-strong:var(--ink-900); --text-body:var(--ink-700); --text-muted:var(--ink-500); --text-subtle:var(--ink-400);
   /* on dark surfaces */
+  /* status tints: one hue per outcome type */
+  --st-synced-bg:var(--accent-soft); --st-synced:var(--brand-ink);
+  --st-rebooked-bg:#e8f0fe; --st-rebooked:#1a56c4;
+  --st-posted-bg:#f1ebfd; --st-posted:#6b3fc8;
+  --st-sent-bg:var(--ink-100); --st-sent:var(--ink-900);
   --on-dark:#fff; --on-dark-body:rgba(255,255,255,.78); --on-dark-muted:rgba(255,255,255,.6);
   --line-dark:rgba(255,255,255,.18); --line-dark-strong:rgba(255,255,255,.35);
   --line-strong:1px solid var(--ink-900); --accent-soft:#e6f6ee; --warn:#b54708; --warn-soft:#fdf1e7;
@@ -405,7 +410,10 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
 .node span{display:block;font-size:var(--fs-12);color:var(--ink-500);margin-top:2px}
 .node.act{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3)}
 .st{font-style:normal;font-size:var(--fs-12);font-weight:500;padding:3px 8px;border-radius:999px;background:var(--ink-100);color:var(--ink-500);white-space:nowrap;transition:background .35s, color .35s}
-.st.done{background:var(--accent-soft);color:var(--brand-ink)}
+.st.done{background:var(--st-synced-bg);color:var(--st-synced)}
+.st.st-rebooked{background:var(--st-rebooked-bg);color:var(--st-rebooked)}
+.st.st-posted{background:var(--st-posted-bg);color:var(--st-posted)}
+.st.st-sent{background:var(--st-sent-bg);color:var(--st-sent);box-shadow:inset 0 0 0 1px var(--ink-200)}
 .flow-link{width:100%;height:220px;overflow:visible}
 .flow-link path{fill:none;stroke:var(--ink-400);stroke-width:1.2;stroke-dasharray:4 5;vector-effect:non-scaling-stroke}
 .flow-core{background:var(--ink-900);color:var(--white);border-radius:var(--r-lg);padding:var(--s-6) var(--s-5);text-align:center}
@@ -1410,14 +1418,14 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
   const flow = document.getElementById('flow');
   if (flow) {
     const core = [...flow.querySelectorAll('.core-steps span')], sts = [...flow.querySelectorAll('.st')];
-    const labels = ['Synced', 'Synced', 'Posted', 'Sent'];
+    const labels = ['Synced', 'Rebooked', 'Posted', 'Sent'];
     let timers = [];
     const play = () => {
       timers.forEach(clearTimeout); timers = [];
-      core.forEach(c => c.classList.remove('on')); sts.forEach(s => { s.classList.remove('done'); s.textContent = 'Pending'; });
-      if (reduce) { core.forEach(c => c.classList.add('on')); sts.forEach((s, k) => { s.classList.add('done'); s.textContent = labels[k]; }); return; }
+      core.forEach(c => c.classList.remove('on')); sts.forEach(s => { s.className = 'st'; s.textContent = 'Pending'; });
+      if (reduce) { core.forEach(c => c.classList.add('on')); sts.forEach((s, k) => { s.className = 'st done st-' + labels[k].toLowerCase(); s.textContent = labels[k]; }); return; }
       core.forEach((c, k) => timers.push(setTimeout(() => { core.forEach(x => x.classList.remove('on')); c.classList.add('on'); }, 300 + k * 700)));
-      sts.forEach((s, k) => timers.push(setTimeout(() => { s.classList.add('done'); s.textContent = labels[k]; }, 2400 + k * 500)));
+      sts.forEach((s, k) => timers.push(setTimeout(() => { s.className = 'st done st-' + labels[k].toLowerCase(); s.textContent = labels[k]; }, 2400 + k * 500)));
       timers.push(setTimeout(play, 9000));
     };
     new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else timers.forEach(clearTimeout); }, { threshold: .4 }).observe(flow);
