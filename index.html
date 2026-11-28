@@ -377,7 +377,7 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
 .sp-n{font-size:var(--fs-14);font-weight:500;color:var(--ink-400);width:16px;flex:0 0 auto}
 .sp-item p{padding-left:28px;color:var(--ink-500);font-size:var(--fs-16);max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease-out), opacity .4s, margin .5s var(--ease-out)}
 .sp-item.active p{max-height:140px;opacity:1;margin-top:var(--s-2)}
-.stage{grid-column:6 / -1;position:relative;aspect-ratio:4 / 3;border-radius:var(--r-lg);border:var(--line);overflow:hidden;background-color:var(--ink-50);background-image:radial-gradient(var(--ink-200) 1px, transparent 1px);background-size:18px 18px}
+.stage{grid-column:6 / -1;position:relative;aspect-ratio:4 / 3;border-radius:var(--r-lg);border:var(--line);overflow:hidden;background-color:var(--ink-50);background-image:none}
 .scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(14px) scale(.985);transition:opacity .5s var(--ease-out), transform .7s var(--ease-out), visibility 0s .5s}
 .scene.active{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--ease-out), transform .7s var(--ease-out)}
 .scene-label img{width:50%;height:auto;mix-blend-mode:multiply}
@@ -397,7 +397,7 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
 .lt.warn{color:var(--warn)} .lt.ok{color:var(--brand-ink)}
 
 /* Flow diagram (Enterprise) */
-.flow{display:grid;grid-template-columns:1fr 60px 1fr 60px 1.15fr;align-items:center;margin-top:var(--s-7);padding:var(--s-6);border:var(--line);border-radius:var(--r-lg);background-color:var(--ink-50);background-image:radial-gradient(var(--ink-200) 1px, transparent 1px);background-size:18px 18px}
+.flow{display:grid;grid-template-columns:1fr 60px 1fr 60px 1.15fr;align-items:center;margin-top:var(--s-7);padding:var(--s-6);border:var(--line);border-radius:var(--r-lg);background-color:var(--ink-50);background-image:none}
 .flow-col{display:grid;gap:var(--s-3)}
 .flow-h{font-size:var(--fs-14);color:var(--ink-500);margin-bottom:var(--s-1)}
 .node{background:var(--white);border:var(--line);border-radius:var(--r-md);padding:var(--s-3) var(--s-4)}
@@ -623,6 +623,9 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
 .sp-bar i{width:100%;height:0}
 .sp-item.active .sp-bar i{width:100%;height:100%;transition:height var(--sp-dur, 6s) linear}
 .sp-item p .text-link{display:table;margin-top:var(--s-3)}
+
+/* Enterprise note */
+.flow-note{margin-top:var(--s-5);max-width:68ch;font-size:var(--fs-16);line-height:1.6;color:var(--text-muted)}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1080px){
@@ -1045,7 +1048,7 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
   <section class="section" id="use-cases" aria-labelledby="problem-h">
     <div class="container sec-grid">
       <div class="sec-body">
-        <h2 class="display" id="problem-h">Global supply chain failures cost <em>$1.5 trillion</em> every year.</h2>
+        <h2 class="display" id="problem-h">Global supply chain failures cost $1.5 trillion every year.</h2>
         <p class="sec-lede">Delayed visibility and disconnected systems make supply chains reactive and fragile. Every minute without action costs billions. Here is where the losses occur, and how Sensos prevents them.</p>
         <div class="cost-list">
           <a class="cost" href="#"><div class="fig">$125B</div><h3>Proof of delivery failures</h3><p>Item‑level verification confirms every delivery and triggers invoicing automatically.</p><span class="arrow" aria-hidden="true">→</span></a>
@@ -1062,7 +1065,7 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
   <section class="section" id="how" aria-labelledby="how-h">
     <div class="container sec-grid">
       <div class="sec-body">
-        <h2 class="display" id="how-h">One platform, <em>from label to action.</em></h2>
+        <h2 class="display" id="how-h">One platform, from label to action.</h2>
         <p class="sec-lede">Sensos combines smart cellular labels, a real‑time data platform and an AI agent. Deploy the full system, or start with the labels and connect them to the tools you already use.</p>
       </div>
     </div>
@@ -1097,7 +1100,7 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
       <div class="labs-panel" id="labs" role="region" aria-labelledby="labs-h">
         <div class="labs-copy">
           <div class="labs-name">LIA Labs</div>
-          <h2 class="display" id="labs-h">Build your own logistics <em>AI agents.</em></h2>
+          <h2 class="display" id="labs-h">Build your own logistics AI agents.</h2>
           <p>Design, train and deploy custom AI agents for specific logistics tasks, such as customer status updates or exception triage. No code required.</p>
           <ol class="labs-steps">
             <li><span>1</span>Design the agent’s workflow</li>
@@ -1115,7 +1118,7 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
   <section class="section compare" id="why" aria-labelledby="why-h">
     <div class="container sec-grid">
       <div class="sec-body">
-        <h2 class="display" id="why-h">From alerts to <em>automated resolution.</em></h2>
+        <h2 class="display" id="why-h">From alerts to automated resolution.</h2>
         <p class="sec-lede">Conventional trackers send an alert and wait for someone to respond. Sensos detects the issue and resolves it, from rerouting a shipment to updating the customer.</p>
       </div>
     </div>
@@ -1164,7 +1167,7 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
   <section class="section" id="customers" aria-labelledby="results-h">
     <div class="container sec-grid">
       <div class="sec-body">
-        <h2 class="display" id="results-h">Real impact, <em>measurable ROI.</em></h2>
+        <h2 class="display" id="results-h">Real impact, measurable ROI.</h2>
       </div>
     </div>
     <div class="container">
@@ -1205,7 +1208,7 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
   <section class="section" id="enterprise" aria-labelledby="ent-h">
     <div class="container sec-grid">
       <div class="sec-body">
-        <h2 class="display" id="ent-h">Integrates with your systems. <em>Built for enterprise scale.</em></h2>
+        <h2 class="display" id="ent-h">Integrates with your systems. Built for enterprise scale.</h2>
       </div>
     </div>
     <div class="container">
@@ -1231,11 +1234,7 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
           <div class="node act"><div><b>Customer notified</b><span>Email or portal</span></div><em class="st">Pending</em></div>
         </div>
       </div>
-      <div class="pillars">
-        <div class="pillar"><h3>Integrations</h3><p>Shipment events and LIA actions sync directly with your ERP, TMS, WMS and carrier systems, eliminating manual data entry.</p></div>
-        <div class="pillar"><h3>Security</h3><p>Enterprise access controls, audit trails and data protection, designed for IT and procurement review.</p></div>
-        <div class="pillar"><h3>Scale</h3><p>Deploy on a single lane and expand across your network, with pricing that scales with volume.</p></div>
-      </div>
+      <p class="flow-note">Shipment events and LIA actions sync directly with your ERP, TMS, WMS and carrier systems, so no one re‑keys data. Access controls, audit trails and data protection are built in for IT and procurement review, and deployment scales from a single lane to your full network.</p>
     </div>
   </section>
 
@@ -1243,7 +1242,7 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
   <section class="final" aria-labelledby="final-h">
     <div class="container">
       <div class="final-box"><img class="final-bg" src="https://sensos.io/wp-content/uploads/2025/11/Group-1000003401.webp" alt="" aria-hidden="true" loading="lazy">
-        <h2 class="display" id="final-h">See Sensos on <em>your own shipments.</em></h2>
+        <h2 class="display" id="final-h">See Sensos on your own shipments.</h2>
         <div class="final-side">
           <p>Book a 30‑minute session with a supply chain specialist, tailored to your lanes and products.</p>
           <div class="cta-row">
@@ -1292,36 +1291,7 @@ h1 em{font-style:italic;color:var(--ink-500);padding-right:.08em}
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
-  root.classList.add('js');
-  const ready = () => root.classList.add('ready');
-  requestAnimationFrame(() => requestAnimationFrame(ready)); setTimeout(ready, 120);
-
-  // Scroll reveals (only for content below the fold, so nothing above it flashes)
-  const groups = ['.section .display', '.sec-lede', '.cost', '.step', '.labs-panel', '.mid-cta', '.stat', '.q', '.ent-map', '.pillar', '.final-box', '.vs-card'];
-  const targets = [];
-  groups.forEach(sel => document.querySelectorAll(sel).forEach(el => {
-    if (el.getBoundingClientRect().top < innerHeight) { el.classList.add('in'); return; }
-    const sibs = [...el.parentElement.children].filter(c => c.matches(sel));
-    el.style.setProperty('--i', Math.min(sibs.indexOf(el), 5));
-    el.classList.add('reveal'); targets.push(el);
-  }));
-
-  // Count-up numbers
-  const ease = t => 1 - Math.pow(1 - t, 3);
-  const countUp = el => {
-    if (el.dataset.done) return; el.dataset.done = 1;
-    const m = el.textContent.trim().match(/^([^0-9]*)([0-9.]+)(.*)$/); if (!m) return;
-    const [, pre, num, suf] = m, end = parseFloat(num), t0 = performance.now(), dur = 1200;
-    const tick = now => { const p = Math.min((now - t0) / dur, 1); el.textContent = pre + Math.round(end * ease(p)) + suf; if (p < 1) requestAnimationFrame(tick); };
-    el.textContent = pre + '0' + suf; requestAnimationFrame(tick);
-  };
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in');
-    e.target.querySelectorAll('.fig, .big').forEach(countUp);
-    io.unobserve(e.target);
-  }), { rootMargin: '0px 0px -10% 0px' });
-  targets.forEach(t => io.observe(t));
+  const ease = t => 1 - Math.pow(1 - t, 3);   // used by the hero card
 
   const vs = document.getElementById('vs');
   if (vs) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { vs.classList.add('play'); o.disconnect(); } }, { threshold: .35 }).observe(vs);
